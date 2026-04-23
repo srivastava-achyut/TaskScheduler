@@ -30,16 +30,18 @@ void OneTimeTask::display() const {
     std::cout << "  Deadline    : " << deadline << "\n";
     std::cout << "  Execute At  : " << executionTime << "\n";
     std::cout << "  Status      : " << (completed ? "Completed" : "Pending") << "\n";
+    displayDailyProgress();
     std::cout << "-----------------------------\n";
 }
 
 std::string OneTimeTask::getType() const { return "OneTime"; }
 
 std::string OneTimeTask::serialize() const {
-    // Format: type|id|title|desc|priority|deadline|completed|executionTime
+    // Format: type|id|title|desc|priority|deadline|completed|executionTime|dailyProgress
     return "OneTime|" + std::to_string(id) + "|" + title + "|" +
            description + "|" + std::to_string(priority) + "|" +
-           deadline + "|" + (completed ? "1" : "0") + "|" + executionTime;
+           deadline + "|" + (completed ? "1" : "0") + "|" + executionTime + "|" +
+           serializeDailyProgress();
 }
 
 std::string OneTimeTask::getExecutionTime() const { return executionTime; }

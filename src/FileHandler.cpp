@@ -55,6 +55,9 @@ std::vector<std::shared_ptr<Task>> FileHandler::loadTasks(const std::string& fil
 
                 auto task = std::make_shared<OneTimeTask>(id, title, desc, priority, dl, execTime);
                 if (done) task->markCompleted();
+                if (parts.size() >= 9) {
+                    task->deserializeDailyProgress(parts[8]);
+                }
                 tasks.push_back(task);
 
             } else if (type == "Recurring" && parts.size() >= 9) {
@@ -68,6 +71,9 @@ std::vector<std::shared_ptr<Task>> FileHandler::loadTasks(const std::string& fil
 
                 auto task = std::make_shared<RecurringTask>(id, title, desc, priority, dl, freq);
                 if (done) task->markCompleted();
+                if (parts.size() >= 10) {
+                    task->deserializeDailyProgress(parts[9]);
+                }
                 tasks.push_back(task);
             }
         } catch (...) {

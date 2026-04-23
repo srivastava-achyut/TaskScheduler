@@ -21,7 +21,9 @@ void printMenu() {
     std::cout << " 9. Mark Task as Done\n";
     std::cout << "10. Edit Task\n";
     std::cout << "11. Remove Task\n";
-    std::cout << "12. Save & Exit\n";
+    std::cout << "12. Update Task Daily Progress (%)\n";
+    std::cout << "13. View Task Daily Progress\n";
+    std::cout << "14. Save & Exit\n";
     std::cout << "=============================\n";
     std::cout << "Enter choice: ";
 }
@@ -80,6 +82,30 @@ void addRecurringTask(Scheduler* scheduler) {
     int id = scheduler->generateId();
     auto task = std::make_shared<RecurringTask>(id, title, desc, priority, deadline, freq);
     scheduler->addTask(task);
+}
+
+void updateTaskProgress(Scheduler* scheduler) {
+    int id, percentage;
+    std::string date;
+
+    std::cout << "Enter Task ID: ";
+    std::cin >> id;
+
+    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+    std::cout << "Enter date (YYYY-MM-DD): ";
+    std::getline(std::cin, date);
+
+    std::cout << "Enter completion percentage (0-100): ";
+    std::cin >> percentage;
+
+    scheduler->updateTaskDailyProgress(id, date, percentage);
+}
+
+void viewTaskProgress(Scheduler* scheduler) {
+    int id;
+    std::cout << "Enter Task ID: ";
+    std::cin >> id;
+    scheduler->displayTaskDailyProgress(id);
 }
 
 int main() {
@@ -141,13 +167,19 @@ int main() {
                 break;
             }
             case 12:
+                updateTaskProgress(scheduler);
+                break;
+            case 13:
+                viewTaskProgress(scheduler);
+                break;
+            case 14:
                 scheduler->saveToFile();
                 std::cout << "Goodbye!\n";
                 break;
             default:
                 std::cout << "Invalid choice. Try again.\n";
         }
-    } while (choice != 12);
+    } while (choice != 14);
 
     delete scheduler;
     return 0;

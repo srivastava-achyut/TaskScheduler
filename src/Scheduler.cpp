@@ -107,6 +107,34 @@ void Scheduler::markTaskDone(int id) {
     std::cout << "[Scheduler] Task ID " << id << " marked as completed.\n";
 }
 
+void Scheduler::updateTaskDailyProgress(int id, const std::string& date, int percentage) {
+    auto it = taskMap.find(id);
+    if (it == taskMap.end()) {
+        std::cout << "[Error] Task with ID " << id << " not found.\n";
+        return;
+    }
+
+    if (!it->second->updateDailyProgress(date, percentage)) {
+        std::cout << "[Error] Invalid date. Use format YYYY-MM-DD.\n";
+        return;
+    }
+
+    std::cout << "[Scheduler] Task ID " << id << " progress on " << date
+              << " set to " << std::max(0, std::min(100, percentage)) << "%.\n";
+}
+
+void Scheduler::displayTaskDailyProgress(int id) const {
+    auto it = taskMap.find(id);
+    if (it == taskMap.end()) {
+        std::cout << "[Error] Task with ID " << id << " not found.\n";
+        return;
+    }
+
+    std::cout << "\n===== DAILY PROGRESS =====\n";
+    std::cout << "Task ID: " << id << " | " << it->second->getTitle() << "\n";
+    it->second->displayDailyProgress();
+}
+
 void Scheduler::displayAllTasks() const {
     if (allTasks.empty()) {
         std::cout << "No tasks found.\n";

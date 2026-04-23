@@ -3,6 +3,7 @@
 
 #include <string>
 #include <iostream>
+#include <unordered_map>
 
 // Abstract Base Class - demonstrates Abstraction & Encapsulation
 class Task {
@@ -13,6 +14,7 @@ protected:
     int priority;       // 1 (low) to 5 (high)
     std::string deadline;
     bool completed;
+    std::unordered_map<std::string, int> dailyProgress; // yyyy-mm-dd -> percentage (0-100)
 
 public:
     // Constructor
@@ -42,6 +44,11 @@ public:
     void setPriority(int priority);
     void setDeadline(const std::string& deadline);
     void markCompleted();
+    bool updateDailyProgress(const std::string& date, int percentage);
+    int getDailyProgress(const std::string& date) const;
+    void displayDailyProgress() const;
+    std::string serializeDailyProgress() const;
+    void deserializeDailyProgress(const std::string& data);
 
     // Operator overload for priority_queue comparison
     bool operator<(const Task& other) const;

@@ -29,6 +29,7 @@ void RecurringTask::display() const {
     std::cout << "  Frequency   : " << frequencyToString() << "\n";
     std::cout << "  Executions  : " << recurrenceCount << "\n";
     std::cout << "  Status      : " << (completed ? "Completed" : "Active") << "\n";
+    displayDailyProgress();
     std::cout << "-----------------------------\n";
 }
 
@@ -51,11 +52,12 @@ RecurringTask::Frequency RecurringTask::stringToFrequency(const std::string& s) 
 }
 
 std::string RecurringTask::serialize() const {
-    // Format: type|id|title|desc|priority|deadline|completed|frequency|recurrenceCount
+    // Format: type|id|title|desc|priority|deadline|completed|frequency|recurrenceCount|dailyProgress
     return "Recurring|" + std::to_string(id) + "|" + title + "|" +
            description + "|" + std::to_string(priority) + "|" +
            deadline + "|" + (completed ? "1" : "0") + "|" +
-           frequencyToString() + "|" + std::to_string(recurrenceCount);
+           frequencyToString() + "|" + std::to_string(recurrenceCount) + "|" +
+           serializeDailyProgress();
 }
 
 RecurringTask::Frequency RecurringTask::getFrequency() const { return frequency; }

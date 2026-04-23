@@ -47,6 +47,8 @@ public:
     void removeTask(int id);
     void editTask(int id);
     void markTaskDone(int id);
+    void updateTaskDailyProgress(int id, const std::string& date, int percentage);
+    void displayTaskDailyProgress(int id) const;
 
     // Display
     void displayAllTasks() const;
