@@ -64,6 +64,10 @@ public:
     void saveToFile() const;
     void loadFromFile();
 
+    // Read-only accessors for GUI and integrations
+    const std::vector<std::shared_ptr<Task>>& getAllTasks() const;
+    std::shared_ptr<Task> findTaskById(int id) const;
+
     // ID generator
     int generateId();
 };

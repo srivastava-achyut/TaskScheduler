@@ -219,3 +219,15 @@ void Scheduler::loadFromFile() {
         if (task->getId() >= nextId) nextId = task->getId() + 1;
     }
 }
+
+const std::vector<std::shared_ptr<Task>>& Scheduler::getAllTasks() const {
+    return allTasks;
+}
+
+std::shared_ptr<Task> Scheduler::findTaskById(int id) const {
+    auto it = taskMap.find(id);
+    if (it == taskMap.end()) {
+        return nullptr;
+    }
+    return it->second;
+}
